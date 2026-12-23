@@ -20,7 +20,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 canvas:active{cursor:grabbing}
 header{position:fixed;top:0;left:0;right:0;padding:clamp(14px,3.5vw,32px) 16px 0;text-align:center;pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity 1.6s ease,transform 1.6s ease}
 header.on{opacity:1;transform:none}
-#firma{position:fixed;left:0;right:0;bottom:8%;text-align:center;font:700 clamp(32px,7.5vw,46px) "Dancing Script",cursive;color:#ff8fb8;text-shadow:0 0 12px #ff5c9a88;pointer-events:none;min-height:1.2em}#firma i{font-style:normal;opacity:0;animation:blink 1s steps(1) infinite}#firma.on i{opacity:1}@keyframes blink{50%{visibility:hidden}}#firma.fin i{display:none}#firma{font-size:clamp(21px,5.4vw,32px);padding:0 18px;line-height:1.15}
+#firma{position:fixed;left:0;right:0;bottom:8%;text-align:center;font:700 clamp(32px,7.5vw,46px) "Dancing Script",cursive;color:#ff8fb8;text-shadow:0 0 12px #ff5c9a88;pointer-events:none;min-height:1.2em}#firma i{font-style:normal;opacity:0;animation:blink 1s steps(1) infinite}#firma.on i{opacity:1}@keyframes blink{50%{visibility:hidden}}#firma.fin i{display:none}#firma{font-size:clamp(30px,8.4vw,44px);padding:0 18px;line-height:1.15}
 #ring{position:fixed;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;opacity:0;background:conic-gradient(#ff8fb8 var(--a,0deg),#ffffff22 0);-webkit-mask:radial-gradient(circle,transparent 25px,#000 26px);mask:radial-gradient(circle,transparent 25px,#000 26px)}
 #ring.on{opacity:1;animation:ringf .85s linear forwards}@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}@keyframes ringf{from{--a:0deg}to{--a:360deg}}
 header,#firma,#hint{transition:opacity .8s}body.s2 header,body.s2 #firma,body.s2 #hint{opacity:0!important}
@@ -67,7 +67,7 @@ header,#firma,#hint{transition:opacity .8s}body.s2 header,body.s2 #firma,body.s2
 #carta:focus-visible,#s2h:focus-visible,#volver:focus-visible{outline:3px solid #fff;outline-offset:3px}
 h1 .lt{display:inline-block;white-space:pre;transition:opacity .7s,filter .7s,transform .7s}h1 .lt.out{opacity:0;filter:blur(3px);transform:translateY(-6px) scale(1.2)}header.gone{visibility:hidden}header.fade{opacity:0!important;transition:opacity 2.2s ease}
 #marias{position:fixed;left:0;top:0;font:500 11px "Pixelify Sans",monospace;letter-spacing:.1em;color:#ffd9ea;text-shadow:0 0 8px #ff8fc066;pointer-events:none;opacity:0;transition:opacity .8s;white-space:nowrap}
-#hint{position:fixed;left:0;right:0;bottom:calc(8% - 30px);text-align:center;font:400 13px "Pixelify Sans",monospace;letter-spacing:.12em;color:#c9a8ff;opacity:0;transition:opacity 1.2s;pointer-events:none}#hint.on{opacity:.75;animation:hb 2.4s ease-in-out infinite}@keyframes hb{50%{opacity:.35}}
+#hint{position:fixed;left:0;right:0;bottom:calc(8% - 40px);text-align:center;font:600 clamp(20px,5.6vw,26px) Caveat,cursive;color:#d9c2ff;text-shadow:0 1px 0 #0008;opacity:0;transition:opacity 1.2s;pointer-events:none}#hint.on{opacity:.75;animation:hb 2.4s ease-in-out infinite}@keyframes hb{50%{opacity:.35}}
 #para{font:500 20px "Pixelify Sans",monospace;color:var(--acc);margin:0 0 4px}#para:empty{display:none}
 @media(prefers-reduced-motion:reduce){header{transition:none}}
 h1{margin:0;font:700 clamp(40px,9vw,58px)/1.05 "Dancing Script",cursive;text-shadow:0 0 18px #ff7aa866}
@@ -855,7 +855,10 @@ function updDog(now,t,dt,el){if(!DOG)return;const d=DOG,on=calm||el>B0+D;
   if(S2.dig>0){/* durante la racha mete el hocico; en la pausa levanta la cabeza, mira el pozo y ladea la cabeza */d.head.rotation.x+=(.62*db+.08*Math.sin(t*17)*db+.12*dpz-d.head.rotation.x)*k;d.head.rotation.z+=(.3*dpz*Math.sin(t*1.7+1)-d.head.rotation.z)*k}
   d.head.position.y+=.022*rn*(1-gt*.4)*Math.sin(ph*2);
   if(S2.sniff>0){d.head.rotation.x+=(.55*S2.sniff+.08*Math.sin(t*14)*S2.sniff-d.head.rotation.x)*k}
-  const ex2=Math.max(exc,S2.run*.9,S2.dig,S2.on&&!S2.back?.45:0);const tg=1-.65*rn*gt;d.tail.rotation.y=on?(.35+.5*ex2)*tg*Math.sin(t*(5+12*ex2))+.12*rn*gt*Math.sin(ph*.5):0;d.tail.rotation.x=-.5*play-.3*S2.run-.35*sd-.25*rn*gt+.18*rn*gt*Math.sin(ph+1.2);
+  /* la muerde: baja la cabeza de golpe; después la levanta orgullosa, la sacude contenta y da saltitos */
+  const gr=S2.grab||0,pr=S2.proud||0;if(gr>0||pr>0){const kk=1-Math.exp(-dt*14);d.head.rotation.x+=(.8*gr-.32*pr+.05*pr*Math.sin(t*9)-d.head.rotation.x)*kk;d.head.rotation.z+=(.2*pr*Math.sin(t*13)-d.head.rotation.z)*kk;
+    d.g.position.y+=.07*pr*Math.max(0,Math.sin(t*7.5));d.g.rotation.x+=.1*gr-.06*pr;d.fL.rotation.x+=.3*gr-.35*pr*Math.max(0,Math.sin(t*7.5));d.fR.rotation.x+=.3*gr-.35*pr*Math.max(0,Math.sin(t*7.5+.4))}
+  const ex2=Math.max(exc,S2.run*.9,S2.dig,S2.proud||0,S2.on&&!S2.back?.45:0);const tg=1-.65*rn*gt;d.tail.rotation.y=on?(.35+.5*ex2)*tg*Math.sin(t*(5+12*ex2))+.12*rn*gt*Math.sin(ph*.5):0;d.tail.rotation.x=-.5*play-.3*S2.run-.35*sd-.25*rn*gt+.18*rn*gt*Math.sin(ph+1.2);
   /* orejas: rebotan al galope, se van para atrás en el salto y cada tanto una tiembla sola */
   const fl=S2.run*.32*Math.sin(S2.ph*2-.8)+.15*rn*gt*Math.sin(ph-.2)+(S2.hop>0?.4:0)+.18*db*Math.abs(Math.sin(t*17)),tw=on?.22*Math.max(0,Math.sin(t*23))*(1-sm(.06,.1,(t*.37)%1)):0,tw2=on?.22*Math.max(0,Math.sin(t*23))*(1-sm(.06,.1,(t*.29+.5)%1)):0;
   d.eL.rotation.z=-(.06*Math.sin(t*1.3)+.35*play+.5*belly+fl+tw);d.eR.rotation.z=.06*Math.sin(t*1.3+1)+.35*play+.5*belly+fl+tw2;d.eL.rotation.x=d.eR.rotation.x=-.4*S2.run*Math.max(0,Math.sin(S2.ph*2))}
@@ -924,7 +927,7 @@ function updS2(now,dt,el){updDirt(dt);if(!S2.on){S2.w=0;S2.run=0;S2.pitch=0;S2.l
     if(t<1.3){const j=sm(0,1,clamp(t/1.3));P.copy(W0).lerp(G2,j);P.y=W0.y+(G2.y-W0.y)*j+Math.sin(clamp(t/1.3)*Math.PI)*1.3-W0.y+W0.y;S2.face=6.283*sm(.05,.95,clamp(t/1.3));S2.vel.set(0,0,0);S2.hop=0}
     else{
       if(!S2.landed){S2.landed=1;S2.face=0;P.copy(G2);for(let i=0;i<40;i++)emit(G2.clone(),V3(rnd(-1,1),rnd(.2,.8),rnd(-1,1)).normalize().multiplyScalar(rnd(.5,1.3)),2,rnd(.6,1.1))}
-      const tt=t-1.3,CH=5.4,FOUND=12,PICK=10.1;let B,goal;if(!S2.envG)makeEnv();
+      const tt=t-1.3,CH=5.4,FOUND=12,PICK=10.42;S2.grab=sm(9.98,10.2,t)*(1-sm(10.38,10.6,t));S2.proud=sm(10.42,10.62,t)*(1-sm(11.5,11.95,t));let B,goal;if(!S2.envG)makeEnv();
       /* la mariposa juega: vuela en lazos bajitos y Sky la persigue al galope, saltándole cada tanto */
       if(tt<CH){B=V3(Math.sin(tt*.95)*1.45+.12*Math.sin(tt*3.1),3.05+.3*Math.sin(tt*2.7)+.3*(1-sm(0,.8,tt)),.95+.3*Math.sin(tt*1.9)+.08*Math.cos(tt*4.3));goal=V3(B.x,0,B.z)}
       else if(t<PICK){B=FLW.clone().add(V3(.25*Math.sin(t*1.6),2.6+.15*Math.sin(t*3.3),.15*Math.cos(t*1.6)));goal=FLW.clone().add(V3(-.5,0,-.22));goal.y=0}
@@ -938,11 +941,14 @@ function updS2(now,dt,el){updDirt(dt);if(!S2.on){S2.w=0;S2.run=0;S2.pitch=0;S2.l
         if(S2.run>.5&&Math.random()<.5)emitDirt(V3(P.x-S2.dir*.2,.05,P.z+rnd(-.1,.1)),V3(-S2.dir*rnd(.3,.9),rnd(.5,1.2),rnd(-.3,.3)));
         if(S2.phase==='exit'&&P.x>6.5){S2.phase='end';DOG.g.visible=false;setTimeout(()=>{if(S2.phase==='end'){s2El.classList.add('end');alrt.classList.remove('on');void alrt.offsetWidth;alrt.classList.add('on');setTimeout(()=>{if(S2.phase==='end')startHunt()},5500)}},700)}}
       /* la cartita aparece en el pasto donde se para la mariposa, Sky la olfatea y la levanta con la boca */
-      const ga=sm(9.1,9.7,t);S2.envG.visible=ga>0&&t<PICK;S2.envG.scale.setScalar(.001+ga*(1+.06*Math.sin(t*6)));S2.envG.position.y=-.12+.17*ga;
+      const ga=sm(9.1,9.7,t);S2.envG.visible=ga>0&&t<PICK;S2.envG.scale.setScalar(.001+ga*(1+.06*Math.sin(t*6)));S2.envG.position.set(FLW.x,-.12+.17*ga,FLW.z);S2.envG.rotation.set(-1.25,.3,0);S2.envG.scale.multiplyScalar(1);
+      /* la agarra: la cartita sube del pasto hasta la boca de Sky y se acomoda como la va a llevar */
+      if(t>10.12&&t<PICK){const k=sm(10.12,PICK,t);S2.envM.updateMatrixWorld(true);const mp=S2.envM.getWorldPosition(new T.Vector3()),mq=S2.envM.getWorldQuaternion(new T.Quaternion());S2.envG.position.lerp(mp,k);S2.envG.position.y+=.06*Math.sin(k*Math.PI);S2.envG.quaternion.slerp(mq,k);S2.envG.scale.setScalar(1+.08*Math.sin(k*Math.PI))}
       /* escarba: tierra que sale volando para atrás y un pocito que se va agrandando */
       S2.dig=sm(7.75,7.95,t)*(1-sm(9.5,9.7,t));{const dc=((t-7.75)%.9)/.9;S2.db=S2.dig*sm(0,.06,dc)*(1-sm(.66,.74,dc))}const hg=sm(7.8,9.3,t)*(t<FOUND+1?1:1);S2.hole.visible=hg>0;S2.hole.scale.setScalar(.001+hg);
       if(S2.db>.5){const bx=-Math.sin(S2.face),bz=-Math.cos(S2.face);for(let q=0;q<4;q++)if(Math.random()<.85*Math.abs(Math.sin(t*17))){const k2=rnd(1,2);emitDirt(V3(FLW.x+rnd(-.08,.08)+bx*.15,.06,FLW.z+rnd(-.06,.06)+bz*.15),V3(bx*k2+rnd(-.4,.4),rnd(1.6,2.7),bz*k2+rnd(-.4,.4)))}if(Math.random()<.25)emit(V3(FLW.x,.08,FLW.z),V3(rnd(-1,1),rnd(.4,1),rnd(-.5,.5)),Math.random(),rnd(.4,.7))}S2.envM.visible=t>=PICK&&!carta.classList.contains('open')&&!S2.phase;
-      if(t>=PICK&&!S2.picked){S2.picked=1;for(let i=0;i<30;i++)emit(S2.envG.position.clone(),V3(rnd(-1,1),rnd(.3,1),rnd(-1,1)).normalize().multiplyScalar(rnd(.4,1)),rnd(0,1),rnd(.6,1.1))}
+      if(t>=PICK&&!S2.picked){S2.picked=1;const ep=S2.envG.position.clone();for(let i=0;i<34;i++)emit(ep,V3(rnd(-1,1),rnd(.3,1.2),rnd(-1,1)).normalize().multiplyScalar(rnd(.4,1.1)),i%3?rnd(0,1):rnd(1,1.45),rnd(.6,1.2))}
+      if(S2.proud>.5&&Math.random()<.18){S2.envM.updateMatrixWorld(true);emit(S2.envM.getWorldPosition(new T.Vector3()),V3(rnd(-.4,.4),rnd(.4,.9),rnd(-.4,.4)),rnd(1,1.45),rnd(.5,.9))}
       if(ga>0&&ga<1&&Math.random()<.5)emit(S2.envG.position.clone(),V3(rnd(-1,1),rnd(.4,1.2),rnd(-1,1)).normalize().multiplyScalar(rnd(.3,.8)),rnd(0,1),rnd(.5,.9));
       S2.bp.lerp(B,1-Math.exp(-dt*(S2.perched?9:3.2)));
       /* movimiento de Sky: velocidad con inercia, frena cerca del objetivo y no sale del pastito */
