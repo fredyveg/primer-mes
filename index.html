@@ -20,7 +20,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 canvas:active{cursor:grabbing}
 header{position:fixed;top:0;left:0;right:0;padding:clamp(14px,3.5vw,32px) 16px 0;text-align:center;pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity 1.6s ease,transform 1.6s ease}
 header.on{opacity:1;transform:none}
-#firma{position:fixed;left:0;right:0;bottom:8%;text-align:center;font:700 clamp(32px,7.5vw,46px) "Dancing Script",cursive;color:#ff8fb8;text-shadow:0 0 12px #ff5c9a88;pointer-events:none;min-height:1.2em}#firma i{font-style:normal;opacity:0;animation:blink 1s steps(1) infinite}#firma.on i{opacity:1}@keyframes blink{50%{visibility:hidden}}#firma.fin i{display:none}#firma{font-size:clamp(40px,11.5vw,60px);padding:0 12px;line-height:1.08;white-space:pre-line;bottom:7%}
+#firma{position:fixed;left:0;right:0;bottom:8%;text-align:center;font:700 clamp(32px,7.5vw,46px) "Dancing Script",cursive;color:#ff8fb8;text-shadow:0 0 12px #ff5c9a88;pointer-events:none;min-height:1.2em}#firma i{font-style:normal;opacity:0;animation:blink 1s steps(1) infinite}#firma.on i{opacity:1}@keyframes blink{50%{visibility:hidden}}#firma.fin i{display:none}#firma{font-size:clamp(26px,8.1vw,50px);padding:0 8px;line-height:1.1;white-space:nowrap;bottom:8%}
 #ring{position:fixed;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;opacity:0;background:conic-gradient(#ff8fb8 var(--a,0deg),#ffffff22 0);-webkit-mask:radial-gradient(circle,transparent 25px,#000 26px);mask:radial-gradient(circle,transparent 25px,#000 26px)}
 #ring.on{opacity:1;animation:ringf .85s linear forwards}@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}@keyframes ringf{from{--a:0deg}to{--a:360deg}}
 header,#firma,#hint{transition:opacity .8s}body.s2 header,body.s2 #firma,body.s2 #hint{opacity:0!important}
@@ -562,7 +562,7 @@ const orbitAt=(t,k)=>{const a=t*(.7+.6*k),r=3.3+.4*Math.sin(t*.9)-.3*k;return ne
 let bs,landAt=0,bph=0,bank=0,prevHd=0,fq=9,am=.8,bb=.2;const bq=new T.Quaternion(),rq=new T.Quaternion(),ZA=new T.Vector3(0,0,1),wp=new T.Vector3();const cs={th:Math.PI/2+.45,ph:-.18,d:5,t:new T.Vector3(0,-1.6,0)};const prevP=new T.Vector3(),dummy=new T.Object3D(),tgtP=new T.Vector3();
 
 let last=performance.now(),typed=false;
-function typeFirma(){const el=document.getElementById('firma'),ft=document.getElementById('ft'),tx='feliz primer mes\nmi amor \u2665';el.classList.add('on');let i=0;const st=()=>{ft.textContent=tx.slice(0,++i);if(i<tx.length)setTimeout(st,i===tx.length-1?380:120);else setTimeout(()=>{el.classList.add('fin');if(!tapped)hint.classList.add('on')},2600)};st()}
+function typeFirma(){const el=document.getElementById('firma'),ft=document.getElementById('ft'),tx='feliz primer mes mi amor \u2665';el.classList.add('on');let i=0;const st=()=>{ft.textContent=tx.slice(0,++i);if(i<tx.length)setTimeout(st,i===tx.length-1?380:120);else setTimeout(()=>{el.classList.add('fin');if(!tapped)hint.classList.add('on')},2600)};st()}
 const AU=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);
   gr.addColorStop(0,'rgba(255,240,255,.9)');gr.addColorStop(.25,'rgba(255,190,230,.45)');gr.addColorStop(.6,'rgba(190,170,255,.15)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);
   const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:0}));sp.visible=false;scene.add(sp);return sp})();
@@ -785,7 +785,8 @@ function updSky(t,ed){skyU.uTime.value=t;const k=calm?1:sm(1,4,ed);skyLines.forE
   let occ=hid(bf.position,48*bf.scale.x);
   /* tampoco se superpone con el ramo: si su recuadro en pantalla toca el del ramo, se desvanece */
   if(!occ&&w2<.5){if(!BQB)BQB=new T.Box3().setFromObject(bouquet);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let c=0;c<8;c++){const q=new T.Vector3(c&1?BQB.max.x:BQB.min.x,c&2?BQB.max.y:BQB.min.y,c&4?BQB.max.z:BQB.min.z).applyMatrix4(bouquet.matrixWorld).project(cam);const sx=(q.x*.5+.5)*W,sy=(-q.y*.5+.5)*H;x0=Math.min(x0,sx);x1=Math.max(x1,sx);y0=Math.min(y0,sy);y1=Math.max(y1,sy)}
-    occ=lx+112>x0&&lx-112<x1&&ly+20>y0&&ly-8<y1}if(!occ&&DOG){DOG.head.getWorldPosition(skW);occ=hid(skW,70)}
+    occ=lx+112>x0&&lx-112<x1&&ly+20>y0&&ly-8<y1}
+  if(!occ){const hr=document.querySelector('header');if(hr&&getComputedStyle(hr).opacity>.05){const r=hr.querySelector('h1')?.getBoundingClientRect();if(r&&ly+20>r.top&&ly-4<r.bottom&&lx+112>r.left&&lx-112<r.right)occ=true}}if(!occ&&DOG){DOG.head.getWorldPosition(skW);occ=hid(skW,70)}
   const vis=k>.5&&v.z<1&&Math.abs(v.x)<.85&&v.y<.9&&v.y>-.9&&!occ&&!carta.classList.contains('open');
   mariasEl.style.transform=`translate(${lx}px,${ly}px) translateX(-50%)`;mariasEl.style.opacity=vis?k*.85:0}
 const skW=new T.Vector3();let BQB=null;
