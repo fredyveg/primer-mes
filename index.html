@@ -917,9 +917,9 @@ pb.addEventListener('click',()=>{if(pi<PISTAS.length-1){pista.classList.add('swa
 /* después de la carta: tocar la cierra y Sky se pone a jugar; tocar otra vez y Sky sale corriendo de la pantalla */
 function s2Tap(){if(!S2.on||S2.back)return;const now=performance.now();if(carta.classList.contains('open')){closeCarta();return}
   if(!S2.phase){openCarta();return}
-  S2.lastAct=now;if(S2.phase==='nap'){S2.phase='play';S2.pt0=now;dogPose=1;dogPoseAt=now;s2h.textContent='acariciá a Sky 🤍 · tocala ✦';for(let i=0;i<14;i++)emit(DOG.head.getWorldPosition(new T.Vector3()),V3(rnd(-1,1),rnd(.3,1),rnd(-1,1)).normalize().multiplyScalar(rnd(.3,.8)),rnd(1,1.45),rnd(.5,.9));return}
+  S2.lastAct=now;if(S2.phase==='nap'){S2.phase='play';S2.pt0=now;dogPose=1;dogPoseAt=now;s2h.textContent='mimala o tocala ✦';for(let i=0;i<14;i++)emit(DOG.head.getWorldPosition(new T.Vector3()),V3(rnd(-1,1),rnd(.3,1),rnd(-1,1)).normalize().multiplyScalar(rnd(.3,.8)),rnd(1,1.45),rnd(.5,.9));return}
   if(S2.phase==='play'&&now-S2.pt0>600){S2.phase='exit';S2.et0=now;S2.dir=1;S2.ex=0;s2El.classList.add('exit');dogPose=1;dogPoseAt=now}}
-function closeCarta(){carta.classList.remove('open');S2.phase='play';S2.pt0=performance.now();S2.lastAct=S2.pt0;dogPose=1;dogPoseAt=S2.pt0;s2h.textContent='acariciá a Sky 🤍 · tocala ✦';
+function closeCarta(){carta.classList.remove('open');S2.phase='play';S2.pt0=performance.now();S2.lastAct=S2.pt0;dogPose=1;dogPoseAt=S2.pt0;s2h.textContent='mimala o tocala ✦';
   for(let i=0;i<30;i++)emit(V3(0,.6,1.2),V3(rnd(-1,1),rnd(.3,1.2),rnd(-.5,.8)).normalize().multiplyScalar(rnd(.4,1.1)),rnd(0,1),rnd(.7,1.2))}
 s2h.addEventListener('click',s2Tap);
 carta.addEventListener('click',()=>{s2Tap();if(0)for(let i=0;i<40;i++)emit(new T.Vector3(0,.3,1.4),new T.Vector3(rnd(-1,1),rnd(.5,1.5),rnd(-.5,.5)),rnd(0,1),rnd(.8,1.5))});
